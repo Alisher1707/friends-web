@@ -11,6 +11,95 @@
 			<div id="map"></div>
 			<div id="sidebar">
 				<button class="joinButton">Join</button>
+				<div id="usersList">
+					<h3>Online Users</h3>
+					<div id="usersContainer"></div>
+				</div>
+			</div>
+			
+			<!-- Join Modal -->
+			<div id="joinModal" class="modal">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h2>Qo'shiling</h2>
+						<span class="close">&times;</span>
+					</div>
+					<div class="modal-body">
+						<div class="form-group">
+							<label for="usernameInput">Foydalanuvchi nomi:</label>
+							<input type="text" id="usernameInput" placeholder="Ismingizni kiriting..." />
+						</div>
+						<div class="form-group">
+							<label for="avatarInput">Avatar tanlang:</label>
+							<input type="file" id="avatarInput" accept="image/*" />
+							<div class="avatar-preview">
+								<img id="avatarPreview" src="" alt="Avatar preview" />
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button id="cancelBtn" class="btn btn-cancel">Bekor qilish</button>
+						<button id="confirmBtn" class="btn btn-confirm">Qo'shilish</button>
+					</div>
+				</div>
+			</div>
+			
+			<!-- User Info Modal -->
+			<div id="userInfoModal" class="modal">
+				<div class="modal-content user-info-modal">
+					<div class="modal-header">
+						<h2>Foydalanuvchi ma'lumotlari</h2>
+						<span class="close" id="userInfoClose">&times;</span>
+					</div>
+					<div class="modal-body">
+						<div class="user-info-content">
+							<div class="user-info-avatar">
+								<img id="userInfoAvatar" src="" alt="User avatar" />
+							</div>
+							<div class="user-info-details">
+								<h3 id="userInfoName">Foydalanuvchi nomi</h3>
+								<div class="user-info-location">
+									<div class="location-label">Joylashuv:</div>
+									<div class="location-coords">
+										<span>Uzunlik: <strong id="userInfoLng">0</strong></span>
+										<span>Kenglik: <strong id="userInfoLat">0</strong></span>
+									</div>
+								</div>
+								<div class="user-info-status">
+									<span class="status-indicator online"></span>
+									<span>Online</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button id="closeUserInfoBtn" class="btn btn-confirm">Yopish</button>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Welcome Notification Modal -->
+			<div id="welcomeModal" class="modal" style="display: block;">
+				<div class="modal-content welcome-modal">
+					<div class="modal-header">
+						<h2>🎉 Xush kelibsiz!</h2>
+						<span class="close" id="welcomeClose">&times;</span>
+					</div>
+					<div class="modal-body">
+						<div class="welcome-content">
+							<div class="user-count-info">
+								<div class="count-display">
+									<span class="count-number" id="userCount">0</span>
+									<span class="count-label">kishi allaqachon kirgan</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button id="welcomeLaterBtn" class="btn btn-cancel">Keyinroq</button>
+						<button id="welcomeJoinBtn" class="btn btn-confirm">Please Join</button>
+					</div>
+				</div>
 			</div>
 		</div>
 		<script type="module" src="/src/main.js"></script>
