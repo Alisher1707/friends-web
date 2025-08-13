@@ -11,9 +11,24 @@
 			<div id="map"></div>
 			<div id="sidebar">
 				<button class="joinButton">Join</button>
+				
+				<!-- Users List (Direct) -->
 				<div id="usersList">
-					<h3>Online Users</h3>
+					<div class="users-header">
+						<h3>Online Users (<span id="onlineCount">0</span>)</h3>
+						<button id="searchBtn" class="search-btn" title="Poisk">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+								<path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+							</svg>
+						</button>
+					</div>
 					<div id="usersContainer"></div>
+				</div>
+				
+				<!-- Theme Toggle at Bottom -->
+				<div class="theme-toggle-bottom">
+					<button id="themeToggle" class="themeButton">🌙 Dark Mode</button>
 				</div>
 			</div>
 			
@@ -67,13 +82,110 @@
 								</div>
 								<div class="user-info-status">
 									<span class="status-indicator online"></span>
-									<span>Online</span>
+									<button id="focusUserBtn" class="focus-user-btn">
+										<span>📍 Xaritada ko'rsatish</span>
+									</button>
 								</div>
 							</div>
 						</div>
 					</div>
 					<div class="modal-footer">
+						<button id="chatUserBtn" class="btn btn-primary chat-btn">💬 Chat</button>
 						<button id="closeUserInfoBtn" class="btn btn-confirm">Yopish</button>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Chat Modal -->
+			<div id="chatModal" class="modal">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h2 id="chatModalTitle">Chat</h2>
+						<span class="close" id="chatModalClose">&times;</span>
+					</div>
+					<div class="modal-body">
+						<div class="form-group">
+							<label for="chatMessageInput">Habar:</label>
+							<textarea id="chatMessageInput" placeholder="Habaringizni yozing..." rows="3"></textarea>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button id="cancelChatBtn" class="btn btn-cancel">Bekor qilish</button>
+						<button id="sendChatBtn" class="btn btn-confirm">Yuborish</button>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Distance Info Modal -->
+			<div id="distanceModal" class="modal">
+				<div class="modal-content distance-modal">
+					<div class="modal-header distance-header">
+						<h2>📍 Masofa ma'lumoti</h2>
+						<span class="close" id="distanceModalClose">&times;</span>
+					</div>
+					<div class="modal-body">
+						<div class="distance-info-container">
+							<div class="distance-users">
+								<div class="distance-user">
+									<div class="distance-avatar" id="currentUserAvatar"></div>
+									<div class="distance-user-info">
+										<div class="distance-username" id="currentUserName">Siz</div>
+										<div class="distance-coords" id="currentUserCoords"></div>
+									</div>
+								</div>
+								<div class="distance-arrow">
+									<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+										<path d="M5 12h14m-7-7l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+								</div>
+								<div class="distance-user">
+									<div class="distance-avatar" id="targetUserAvatar"></div>
+									<div class="distance-user-info">
+										<div class="distance-username" id="targetUserName">Target User</div>
+										<div class="distance-coords" id="targetUserCoords"></div>
+									</div>
+								</div>
+							</div>
+							<div class="distance-metrics">
+								<div class="distance-metric">
+									<div class="metric-icon">📏</div>
+									<div class="metric-info">
+										<div class="metric-label">Masofa</div>
+										<div class="metric-value" id="distanceValue">0 km</div>
+									</div>
+								</div>
+								<div class="distance-metric">
+									<div class="metric-icon">🚶</div>
+									<div class="metric-info">
+										<div class="metric-label">Piyoda</div>
+										<div class="metric-value" id="walkingTime">0 daqiqa</div>
+									</div>
+								</div>
+								<div class="distance-metric">
+									<div class="metric-icon">🚗</div>
+									<div class="metric-info">
+										<div class="metric-label">Mashina</div>
+										<div class="metric-value" id="drivingTime">0 daqiqa</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Search Modal -->
+			<div id="searchModal" class="modal">
+				<div class="modal-content search-modal">
+					<div class="modal-header">
+						<h2>🔍 Foydalanuvchilarni qidirish</h2>
+						<span class="close" id="searchModalClose">&times;</span>
+					</div>
+					<div class="modal-body">
+						<div class="search-input-container">
+							<input type="text" id="searchInput" placeholder="Username bo'yicha qidiring..." />
+							<div class="search-results" id="searchResults"></div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -101,6 +213,7 @@
 					</div>
 				</div>
 			</div>
+			
 		</div>
 		<script type="module" src="/src/main.js"></script>
 	</body>
